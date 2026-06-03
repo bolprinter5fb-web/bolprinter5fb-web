@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>台北靈糧堂 | Bread of Life Christian Church in Taipei</title>
+<meta name="description" content="台北靈糧堂於1954年創立，全球超過600間分堂。歡迎新朋友加入，一同經歷神的愛與天國文化。">
+<meta property="og:title" content="台北靈糧堂 | Bread of Life Christian Church in Taipei">
+<meta property="og:description" content="台北靈糧堂於1954年創立，全球超過600間分堂。歡迎新朋友加入，一同經歷神的愛與天國文化。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.bolcc.taipei/">
+<meta property="og:image" content="https://www.bolcc.taipei/wp-content/uploads/2026/05/cropped-Logo-1.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+<style>
+:root{
+  --primary:#1a4d2e;
+  --primary-light:#2d6a4f;
+  --primary-dark:#0d2818;
+  --gold:#c9a84c;
+  --gold-light:#e8d5a3;
+  --cream:#faf8f3;
+  --white:#fff;
+  --gray-100:#f7f7f7;
+  --gray-200:#eee;
+  --gray-400:#999;
+  --gray-600:#666;
+  --gray-800:#333;
+  --font-serif:'Noto Serif TC',serif;
+  --font-sans:'Inter','Microsoft JhengHei',sans-serif;
+  --shadow-sm:0 2px 8px rgba(0,0,0,.06);
+  --shadow-md:0 8px 30px rgba(0,0,0,.1);
+  --shadow-lg:0 20px 60px rgba(0,0,0,.15);
+  --radius:12px;
+  --radius-lg:20px;
+  --transition:all .4s cubic-bezier(.25,.46,.45,.94);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-sans);color:var(--gray-800);background:var(--white);line-height:1.9;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;height:auto;display:block}
+::selection{background:var(--primary);color:#fff}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--primary-light);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:var(--primary)}
+
+/* Loading Screen */
+#loader{position:fixed;inset:0;background:var(--primary-dark);display:flex;align-items:center;justify-content:center;z-index:10000;transition:opacity .8s ease}
+#loader.hidden{opacity:0;pointer-events:none}
+#loader .spinner{width:50px;height:50px;border:4px solid rgba(255,255,255,.15);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Navigation */
+nav{position:fixed;top:0;width:100%;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:1000;border-bottom:1px solid rgba(0,0,0,.04);transition:var(--transition)}
+nav.scrolled{box-shadow:0 4px 20px rgba(0,0,0,.08)}
+nav .inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:72px}
+nav .logo{display:flex;align-items:center;gap:12px}
+nav .logo .logo-icon{width:42px;height:42px;background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:700;font-family:var(--font-serif)}
+nav .logo span{font-size:17px;font-weight:700;color:var(--primary);font-family:var(--font-serif);letter-spacing:.5px}
+nav ul{list-style:none;display:flex;gap:6px;font-size:14px;font-weight:500}
+nav ul li a{padding:8px 16px;border-radius:8px;color:var(--gray-600);transition:var(--transition);position:relative}
+nav ul li a:hover{color:var(--primary);background:rgba(26,77,46,.06)}
+nav ul li a.active{color:var(--primary);background:rgba(26,77,46,.08)}
+.menu-toggle{display:none;font-size:24px;cursor:pointer;background:none;border:none;color:var(--gray-800);padding:8px;border-radius:8px;transition:var(--transition)}
+.menu-toggle:hover{background:var(--gray-100)}
+
+/* Hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;margin-top:72px}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.35) saturate(1.1)}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,40,24,.7) 0%,rgba(26,77,46,.5) 50%,rgba(13,40,24,.8) 100%)}
+.hero-particles{position:absolute;inset:0;z-index:1;overflow:hidden}
+.hero-particles span{position:absolute;width:4px;height:4px;background:rgba(201,168,76,.3);border-radius:50%;animation:float linear infinite}
+.hero-particles span:nth-child(1){left:10%;top:20%;animation-duration:12s;animation-delay:0s}
+.hero-particles span:nth-child(2){left:25%;top:60%;animation-duration:15s;animation-delay:2s;width:6px;height:6px}
+.hero-particles span:nth-child(3){left:45%;top:30%;animation-duration:10s;animation-delay:4s}
+.hero-particles span:nth-child(4){left:65%;top:70%;animation-duration:18s;animation-delay:1s;width:3px;height:3px}
+.hero-particles span:nth-child(5){left:80%;top:40%;animation-duration:14s;animation-delay:3s;width:5px;height:5px}
+.hero-particles span:nth-child(6){left:90%;top:80%;animation-duration:11s;animation-delay:5s}
+.hero-particles span:nth-child(7){left:35%;top:85%;animation-duration:16s;animation-delay:2s;width:3px;height:3px}
+.hero-particles span:nth-child(8){left:55%;top:15%;animation-duration:13s;animation-delay:6s}
+@keyframes float{0%{transform:translateY(0) scale(1);opacity:.3}50%{transform:translateY(-30vh) scale(1.5);opacity:.6}100%{transform:translateY(-60vh) scale(1);opacity:0}}
+.hero-content{position:relative;z-index:2;max-width:800px;padding:0 24px}
+.hero-content .subtitle{font-size:14px;letter-spacing:4px;text-transform:uppercase;color:var(--gold-light);margin-bottom:24px;font-weight:500}
+.hero-content h1{font-family:var(--font-serif);font-size:clamp(36px,6vw,68px);font-weight:900;line-height:1.2;margin-bottom:16px;text-shadow:0 2px 20px rgba(0,0,0,.3)}
+.hero-content h1 em{font-style:normal;color:var(--gold)}
+.hero-content p{font-size:clamp(16px,2vw,20px);opacity:.85;margin-bottom:36px;font-weight:300}
+.hero-content .hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.hero-content .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border-radius:50px;font-size:15px;font-weight:600;transition:var(--transition);border:none;cursor:pointer}
+.hero-content .btn-primary{background:var(--gold);color:var(--primary-dark)}
+.hero-content .btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 25px rgba(201,168,76,.3)}
+.hero-content .btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4)}
+.hero-content .btn-outline:hover{background:rgba(255,255,255,.1);border-color:#fff;transform:translateY(-2px)}
+.hero-scroll-indicator{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);z-index:2;color:rgba(255,255,255,.5);font-size:12px;letter-spacing:2px;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+.hero-scroll-indicator i{font-size:16px}
+
+/* Section Common */
+section{padding:100px 24px;position:relative}
+section.dark{background:var(--primary-dark);color:#fff}
+section.cream{background:var(--cream)}
+section.white{background:var(--white)}
+.inner{max-width:1200px;margin:0 auto;position:relative;z-index:1}
+
+/* Section Title */
+.section-title{text-align:center;margin-bottom:60px}
+.section-title .label{display:inline-block;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:12px;position:relative}
+.section-title .label::before,.section-title .label::after{content:'';display:inline-block;width:30px;height:1px;background:var(--gold);vertical-align:middle;margin:0 12px}
+.section-title h2{font-family:var(--font-serif);font-size:clamp(28px,3.5vw,42px);font-weight:700;color:var(--primary);line-height:1.3}
+section.dark .section-title h2{color:#fff}
+.section-title p{color:var(--gray-400);margin-top:12px;font-size:16px;max-width:600px;margin-left:auto;margin-right:auto}
+section.dark .section-title p{color:rgba(255,255,255,.6)}
+
+/* Divider Shape */
+.section-divider{position:absolute;left:0;width:100%;height:60px;fill:var(--cream)}
+.section-divider.top{top:-1px}
+.section-divider.bottom{bottom:-1px;transform:rotate(180deg)}
+
+/* Vision */
+.vision-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px}
+.vision-card{background:var(--white);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);transition:var(--transition);cursor:default;position:relative}
+.vision-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-md)}
+.vision-card .card-img{height:220px;overflow:hidden;position:relative}
+.vision-card .card-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.vision-card:hover .card-img img{transform:scale(1.08)}
+.vision-card .card-img::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:60%;background:linear-gradient(transparent,rgba(0,0,0,.3))}
+.vision-card .card-body{padding:24px 28px 28px}
+.vision-card .card-icon{width:44px;height:44px;background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;margin-bottom:14px}
+.vision-card h3{font-family:var(--font-serif);font-size:20px;color:var(--primary);margin-bottom:10px}
+.vision-card p{font-size:15px;color:var(--gray-600);line-height:1.8}
+
+/* Stats */
+.stats{background:linear-gradient(135deg,var(--primary-dark),var(--primary));padding:80px 24px;position:relative;overflow:hidden}
+.stats::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:40px;text-align:center;position:relative;z-index:1}
+.stat-item .stat-number{font-family:var(--font-serif);font-size:clamp(36px,4vw,56px);font-weight:900;color:var(--gold);line-height:1}
+.stat-item .stat-label{color:rgba(255,255,255,.7);font-size:15px;margin-top:8px}
+
+/* About */
+.about-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-text .verse{background:var(--cream);border-left:4px solid var(--gold);padding:20px 24px;border-radius:0 var(--radius) var(--radius) 0;margin-bottom:24px;font-family:var(--font-serif);font-size:17px;color:var(--primary);font-style:italic}
+.about-text p{margin-bottom:16px;font-size:16px;color:var(--gray-600)}
+.about-text .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:50px;background:var(--primary);color:#fff;font-size:14px;font-weight:600;transition:var(--transition);border:none;cursor:pointer;margin-top:8px}
+.about-text .btn:hover{background:var(--primary-light);transform:translateY(-2px);box-shadow:0 8px 20px rgba(26,77,46,.25)}
+.about-image{position:relative}
+.about-image .main-img{border-radius:var(--radius-lg);box-shadow:var(--shadow-md);width:100%;height:420px;object-fit:cover}
+.about-image .experience-badge{position:absolute;bottom:-20px;right:-20px;background:var(--gold);color:var(--primary-dark);padding:20px 24px;border-radius:var(--radius);text-align:center;box-shadow:var(--shadow-md)}
+.about-image .experience-badge strong{display:block;font-family:var(--font-serif);font-size:28px;line-height:1}
+.about-image .experience-badge span{font-size:12px;font-weight:600}
+
+/* Pastor */
+.pastor{text-align:center;padding:100px 24px;position:relative}
+.pastor-bg{position:absolute;inset:0;z-index:0}
+.pastor-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.3)}
+.pastor .inner{position:relative;z-index:1}
+.pastor blockquote{font-family:var(--font-serif);font-size:clamp(20px,2.5vw,32px);color:var(--gold);font-weight:600;max-width:700px;margin:0 auto 24px;line-height:1.5;position:relative}
+.pastor blockquote::before{content:'\201C';font-size:80px;position:absolute;left:-40px;top:-20px;color:rgba(201,168,76,.2);font-family:var(--font-serif)}
+.pastor .pastor-img{width:200px;height:200px;border-radius:50%;object-fit:cover;margin:0 auto 20px;border:4px solid var(--gold);box-shadow:var(--shadow-md)}
+.pastor h3{font-size:24px;color:#fff;font-family:var(--font-serif)}
+.pastor .pastor-title{color:var(--gold-light);font-size:14px;letter-spacing:2px;margin-top:4px}
+
+/* Service */
+.service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.service-card{background:var(--white);border-radius:var(--radius);padding:28px 24px;box-shadow:var(--shadow-sm);transition:var(--transition);text-align:center;border:1px solid rgba(0,0,0,.04);position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--primary),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.service-card:hover::before{transform:scaleX(1)}
+.service-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.service-card .service-icon{width:48px;height:48px;background:var(--cream);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:var(--primary);font-size:20px}
+.service-card h4{font-family:var(--font-serif);font-size:18px;color:var(--primary);margin-bottom:8px}
+.service-card p{color:var(--gray-600);font-size:14px;line-height:1.7}
+
+/* Events / News */
+.events-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.event-card{display:flex;background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);transition:var(--transition)}
+.event-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.event-date{background:var(--primary);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 20px;min-width:80px;text-align:center}
+.event-date .month{font-size:11px;text-transform:uppercase;letter-spacing:1px}
+.event-date .day{font-family:var(--font-serif);font-size:28px;font-weight:700;line-height:1}
+.event-body{padding:16px 20px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.event-body h4{font-size:16px;color:var(--gray-800);margin-bottom:4px}
+.event-body p{font-size:13px;color:var(--gray-400)}
+
+/* Team */
+.team-wrapper{max-width:900px;margin:0 auto}
+.team-group{margin-bottom:40px}
+.team-group:last-child{margin-bottom:0}
+.team-group h3{font-family:var(--font-serif);font-size:22px;color:var(--primary);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.team-group h3 i{color:var(--gold)}
+.team-group p{font-size:15px;color:var(--gray-600);line-height:2;padding:20px 24px;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow-sm);border-left:4px solid var(--gold)}
+
+/* Donation */
+.donation-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.donation-info{background:var(--white);border-radius:var(--radius-lg);padding:36px;box-shadow:var(--shadow-sm);border:1px solid rgba(0,0,0,.04)}
+.donation-info h4{font-family:var(--font-serif);font-size:20px;color:var(--primary);margin-bottom:20px;text-align:center}
+.donation-info .info-row{display:flex;padding:12px 0;border-bottom:1px solid var(--gray-200);font-size:14px}
+.donation-info .info-row:last-child{border-bottom:none}
+.donation-info .info-label{flex:0 0 140px;color:var(--gray-400);font-weight:500}
+.donation-info .info-value{flex:1;color:var(--gray-800);font-weight:500}
+.donation-image{position:relative}
+.donation-image img{border-radius:var(--radius-lg);box-shadow:var(--shadow-md);width:100%;height:100%;object-fit:cover;min-height:300px}
+.donation-cta{text-align:center;margin-top:40px;grid-column:1/-1}
+.donation-cta .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 40px;border-radius:50px;background:var(--gold);color:var(--primary-dark);font-size:16px;font-weight:600;transition:var(--transition);border:none;cursor:pointer}
+.donation-cta .btn:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 25px rgba(201,168,76,.3)}
+
+/* Map */
+.map-section{padding:0}
+.map-section iframe{width:100%;height:400px;display:block;border:none}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.contact-card{background:var(--white);border-radius:var(--radius);padding:32px 24px;text-align:center;box-shadow:var(--shadow-sm);transition:var(--transition);border:1px solid rgba(0,0,0,.04)}
+.contact-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.contact-card .contact-icon{width:56px;height:56px;background:var(--cream);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:22px;color:var(--primary);transition:var(--transition)}
+.contact-card:hover .contact-icon{background:var(--primary);color:#fff}
+.contact-card h4{font-size:16px;color:var(--gray-800);margin-bottom:8px}
+.contact-card p{font-size:14px;color:var(--gray-600);line-height:1.6}
+
+/* Footer */
+footer{background:var(--primary-dark);color:rgba(255,255,255,.7);padding:60px 24px 30px}
+footer .inner{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+footer h4{font-family:var(--font-serif);color:#fff;font-size:16px;margin-bottom:16px}
+footer p,footer a{font-size:14px;line-height:2}
+footer a:hover{color:var(--gold)}
+footer .footer-brand .logo-icon{width:48px;height:48px;background:var(--gold);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--primary-dark);font-size:20px;font-weight:700;font-family:var(--font-serif);margin-bottom:12px}
+footer .footer-brand p{font-size:13px}
+footer .footer-bottom{border-top:1px solid rgba(255,255,255,.08);margin-top:40px;padding-top:24px;text-align:center;font-size:13px;grid-column:1/-1}
+footer .footer-bottom span{color:var(--gold)}
+
+/* Back to top */
+#backToTop{position:fixed;bottom:30px;right:30px;width:48px;height:48px;border-radius:50%;background:var(--primary);color:#fff;border:none;cursor:pointer;font-size:18px;box-shadow:var(--shadow-md);opacity:0;visibility:hidden;transform:translateY(20px);transition:var(--transition);z-index:999}
+#backToTop.visible{opacity:1;visibility:visible;transform:translateY(0)}
+#backToTop:hover{background:var(--primary-light);transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+
+/* AOS Overrides */
+[data-aos]{pointer-events:none}
+[data-aos].aos-animate{pointer-events:auto}
+
+/* Responsive */
+@media(max-width:992px){
+  .about-wrapper{grid-template-columns:1fr;gap:40px}
+  .donation-wrapper{grid-template-columns:1fr}
+  footer .inner{grid-template-columns:1fr 1fr;gap:30px}
+  .about-image .experience-badge{bottom:-10px;right:-10px;padding:14px 18px}
+}
+@media(max-width:768px){
+  nav .inner{padding:0 16px}
+  nav ul{display:none;position:absolute;top:72px;left:0;width:100%;background:rgba(255,255,255,.98);backdrop-filter:blur(12px);flex-direction:column;padding:12px 16px 20px;box-shadow:0 8px 20px rgba(0,0,0,.08);gap:2px}
+  nav ul.open{display:flex}
+  nav ul li a{padding:10px 16px;border-radius:8px}
+  .menu-toggle{display:block}
+  section{padding:60px 16px}
+  .section-title{margin-bottom:36px}
+  .hero{min-height:80vh;margin-top:72px}
+  .hero-content .subtitle{font-size:12px}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:24px}
+  .events-grid{grid-template-columns:1fr}
+  footer .inner{grid-template-columns:1fr;gap:24px;text-align:center}
+  footer .footer-brand .logo-icon{margin:0 auto 12px}
+  .pastor blockquote::before{display:none}
+}
+@media(max-width:480px){
+  .hero-content .hero-btns{flex-direction:column;align-items:center}
+  .donation-info{padding:24px 16px}
+  .donation-info .info-row{flex-direction:column;gap:4px}
+  .donation-info .info-label{flex:unset}
+}
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="spinner"></div></div>
+
+<nav id="navbar">
+  <div class="inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">靈</div>
+      <span>台北靈糧堂</span>
+    </a>
+    <ul id="navMenu">
+      <li><a href="#vision">我們的異象</a></li>
+      <li><a href="#about">關於我們</a></li>
+      <li><a href="#service">聚會資訊</a></li>
+      <li><a href="#team">核心團隊</a></li>
+      <li><a href="#donation">奉獻支持</a></li>
+      <li><a href="#contact">聯絡我們</a></li>
+    </ul>
+    <button class="menu-toggle" id="menuToggle" aria-label="選單"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <img src="https://www.bolcc.taipei/wp-content/uploads/2026/05/20241012_康恩得_A013-2048x1365-2.jpg" alt="台北靈糧堂">
+  </div>
+  <div class="hero-particles">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <div class="hero-content" data-aos="fade-up" data-aos-duration="1200">
+    <div class="subtitle">Bread of Life Christian Church in Taipei</div>
+    <h1>Welcome Home&nbsp;~&nbsp;!!<br><em>歡迎新朋友</em></h1>
+    <p>加入台北靈糧堂，一同經歷神的愛，活出天國文化的榮美生命。</p>
+    <div class="hero-btns">
+      <a href="#vision" class="btn btn-primary"><i class="fas fa-heart"></i> 認識我們</a>
+      <a href="#service" class="btn btn-outline"><i class="fas fa-calendar-alt"></i> 聚會時間</a>
+    </div>
+  </div>
+  <div class="hero-scroll-indicator">
+    <span>向下探索</span>
+    <i class="fas fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- Vision -->
+<section id="vision" class="white">
+  <div class="inner">
+    <div class="section-title" data-aos="fade-up">
+      <div class="label">Our Vision</div>
+      <h2>我們的異象</h2>
+      <p>傳承使命、權能宣教、力行聖經、邁向榮耀</p>
+    </div>
+    <div class="vision-grid">
+      <div class="vision-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="card-img">
+          <img src="https://www.bolcc.taipei/wp-content/uploads/2026/05/82370_4684_朱黃傑董事長_6-1.jpg" alt="傳承使命" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-icon"><i class="fas fa-cross"></i></div>
+          <h3>傳承使命</h3>
+          <p>我們渴望傳承耶穌的大使命，將福音與天國文化帶到這世代，使更多人認識神、經歷神。</p>
+        </div>
+      </div>
+      <div class="vision-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="card-img">
+          <img src="https://www.bolcc.taipei/wp-content/uploads/2026/05/團照3-1.jpg" alt="權能宣教" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-icon"><i class="fas fa-globe-asia"></i></div>
+          <h3>權能宣教</h3>
+          <p>透過聖靈的工作與能力，在宣教中帶下神國的同在與果效，彰顯天國文化。</p>
+        </div>
+      </div>
+      <div class="vision-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="card-img">
+          <img src="https://www.bolcc.taipei/wp-content/uploads/2026/05/bible-1.jpg" alt="力行聖經" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-icon"><i class="fas fa-bible"></i></div>
+          <h3>力行聖經</h3>
+          <p>以神的話為生命根基，因著經歷神的愛，更深認識祂，活出屬神的生命樣式。</p>
+        </div>
+      </div>
+      <div class="vision-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="card-img">
+          <img src="https://www.bolcc.taipei/wp-content/uploads/2026/05/20241012_康恩得_A013-2048x1365-2.jpg" alt="邁向榮耀" loading="lazy">
+        </div>
+        <div class="card-body">
+          <div class="card-icon"><i class="fas fa-star"></i></div>
+          <h3>邁向榮耀</h3>
+          <p>讓生命被神更新與翻轉，越來越像耶穌，活出神起初創造我們的榮耀形象。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="stats">
+  <div class="inner">
+    <div class="stats-grid">
+      <div class="stat-item" data-aos="fade-up">
+        <div class="stat-number" data-count="1954">0</div>
+        <div class="stat-label">創立年份</div>
+      </div>
+      <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+        <div class="stat-number" data-count="600">0</div>
+        <div class="stat-label">全球分堂</div>
+      </div>
+      <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+        <div class="stat-number" data-count="70">0</div>
+        <div class="stat-label">年牧養歷史</div>
+      </div>
+      <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+        <div class="stat-number" data-count="10">0+</div>
+        <div class="stat-label">全台福音中心</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" class="cream">
+  <div class="inner">
+    <div class="section-title" data-aos="fade-up">
+      <div class="label">About Us</div>
+      <h2>關於我們</h2>
+    </div>
+    <div class="about-wrapper">
+      <div class="about-text" data-aos="fade-right">
+        <div class="verse">「往普天下傳福音，建立教會，使人都能夠得著福音。」<br>— 馬可福音第16章15節</div>
+        <p>台北靈糧堂於<strong>1954年</strong>發起成立，創辦人為趙世光牧師，至今於全球設立分堂已超過<strong>600間</strong>。歷屆主任牧師分別為趙世光、寇世遠、鄭昌國、周神助、區永亮等人，2021年1月23日區永亮牧師交棒，由<strong>周巽正牧師</strong>接任主任牧師。</p>
+        <p>我們看重天國文化，也強調當豐富有力的講台伴隨敬拜的更新。目前主日聚會以週六與週日為主，擁有多語化的崇拜，以及面向多元族群的聚會，例如天使心、喜樂家族、兒童、長者、新移民等。</p>
+        <p>在全球，宣教是靈糧堂的DNA，因著宣教的大使命我們不斷地走出去，同心合意興旺福音，成為世界的祝福。</p>
+        <a href="#service" class="btn"><i class="fas fa-calendar-check"></i> 查看聚會時間</a>
+      </div>
+      <div class="about-image" data-aos="fade-left">
+        <img class="main-img" src="https://www.bolcc.taipei/wp-content/uploads/2026/05/20160507-1-1.jpg" alt="教會簡史" loading="lazy">
+        <div class="experience-badge">
+          <strong>70+</strong>
+          <span>年牧養歷程</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Senior Pastor -->
+<section class="pastor" id="pastor">
+  <div class="pastor-bg">
+    <img src="https://www.bolcc.taipei/wp-content/uploads/2026/05/DSC06707_cleanup.png" alt="" loading="lazy">
+  </div>
+  <div class="inner" data-aos="fade-up">
+    <blockquote>從基督裡的身分中認識自己是天父的兒子</blockquote>
+    <img class="pastor-img" src="https://www.bolcc.taipei/wp-content/uploads/2026/05/S__8036360-1-1.jpg" alt="周巽正牧師" loading="lazy">
+    <h3>周巽正 主任牧師</h3>
+    <p class="pastor-title">Jonathan Chow &middot; Senior Pastor</p>
+  </div>
+</section>
+
+<!-- Service -->
+<section id="service" class="white">
+  <div class="inner">
+    <div class="section-title" data-aos="fade-up">
+      <div class="label">Service Hours</div>
+      <h2>聚會資訊</h2>
+      <p>歡迎您來到我們當中，一起敬拜、經歷神的同在</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="service-icon"><i class="fas fa-church"></i></div>
+        <h4>宣教會堂 主日</h4>
+        <p>週日上午 8:00、11:00</p>
+      </div>
+      <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="service-icon"><i class="fas fa-mountain"></i></div>
+        <h4>山莊會堂 主日</h4>
+        <p>週日上午 9:30</p>
+      </div>
+      <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="service-icon"><i class="fas fa-praying-hands"></i></div>
+        <h4>宣教會堂 禱告會</h4>
+        <p>每月第一週週二晚 7:00<br>宣教1樓</p>
+      </div>
+      <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="service-icon"><i class="fas fa-user-graduate"></i></div>
+        <h4>山莊會堂 學生崇拜</h4>
+        <p>週六下午 2:00 B1馬可樓<br>週日上午10:00 B1馬可樓</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Next Events -->
+<section class="cream" id="events">
+  <div class="inner">
+    <div class="section-title" data-aos="fade-up">
+      <div class="label">Upcoming Events</div>
+      <h2>近期活動</h2>
+      <p>歡迎您一起參與，經歷天國文化</p>
+    </div>
+    <div class="events-grid">
+      <div class="event-card" data-aos="fade-up">
+        <div class="event-date">
+          <span class="month">六月</span>
+          <span class="day">07</span>
+        </div>
+        <div class="event-body">
+          <h4>主日崇拜 — 宣教會堂</h4>
+          <p><i class="fas fa-clock"></i> 8:00 / 11:00 &nbsp; <i class="fas fa-map-marker-alt"></i> 和平東路二段24號</p>
+        </div>
+      </div>
+      <div class="event-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="event-date">
+          <span class="month">六月</span>
+          <span class="day">08</span>
+        </div>
+        <div class="event-body">
+          <h4>主日崇拜 — 山莊會堂</h4>
+          <p><i class="fas fa-clock"></i> 9:30 &nbsp; <i class="fas fa-map-marker-alt"></i> 靈糧山莊</p>
+        </div>
+      </div>
+      <div class="event-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="event-date">
+          <span class="month">六月</span>
+          <span class="day">14</span>
+        </div>
+        <div class="event-body">
+          <h4>學生崇拜</h4>
+          <p><i class="fas fa-clock"></i> 14:00 &nbsp; <i class="fas fa-map-marker-alt"></i> 靈糧山莊 B1 馬可樓</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Core Team -->
+<section id="team" class="white">
+  <div class="inner">
+    <div class="section-title" data-aos="fade-up">
+      <div class="label">Our Team</div>
+      <h2>核心團隊</h2>
+    </div>
+    <div class="team-wrapper">
+      <div class="team-group" data-aos="fade-up">
+        <h3><i class="fas fa-crown"></i> 父老團隊</h3>
+        <p>包括台北靈糧堂資深執事<strong>曾國生</strong>、靈糧全球使徒性網絡主席<strong>周神助</strong>與顧問牧師<strong>區永亮</strong>，三人以豐富的牧養、治理經驗，成為教會的遮蓋與祝福。</p>
+      </div>
+      <div class="team-group" data-aos="fade-up" data-aos-delay="100">
+        <h3><i class="fas fa-hands-helping"></i> 牧養核心團隊</h3>
+        <p>包括<strong>林德安</strong>、<strong>趙齊實</strong>、<strong>陳淑媛</strong>、<strong>曾惠南</strong>、<strong>廖承增</strong>、<strong>馮仁棣</strong>、<strong>曹小梅</strong>、<strong>葉嶺楠</strong>、<strong>謝文瑩</strong>、<strong>晏信中</strong>、<strong>周巽光</strong>等牧師及<strong>呂健萍</strong>處長共12人，與主任牧師一同討論、執行台北靈糧堂的牧養與事工發展策略。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Donation -->
+<section id="donation" class="cream">
+  <div class="inner">
+    <div class="section-title" data-aos="fade-up">
+      <div class="label">Give</div>
+      <h2>參與奉獻，一起建造神的家</h2>
+      <p>Generosity is a way of worship</p>
+    </div>
+    <div class="donation-wrapper">
+      <div class="donation-info" data-aos="fade-right">
+        <h4><i class="fas fa-hand-holding-heart" style="color:var(--gold)"></i> 奉獻資訊</h4>
+        <div class="info-row">
+          <span class="info-label">戶名</span>
+          <span class="info-value">財團法人台北市中國基督教靈糧世界佈道會台北靈糧堂</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">統一編號</span>
+          <span class="info-value">04177612</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">華南銀行（008）</span>
+          <span class="info-value">121200099434（和平分行）</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">玉山銀行（808）</span>
+          <span class="info-value">0576968053258（和平分行）</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">國泰世華（013）</span>
+          <span class="info-value">032508181361（東門分行）</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">郵局劃撥</span>
+          <span class="info-value">18746405</span>
+        </div>
+      </div>
+      <div class="donation-image" data-aos="fade-left">
+        <img src="https://www.bolcc.taipei/wp-content/uploads/2026/05/82370_4684_朱黃傑董事長_6-1.jpg" alt="奉獻支持" loading="lazy">
+      </div>
+      <div class="donation-cta" data-aos="fade-up">
+        <a href="#" class="btn"><i class="fas fa-heart"></i> 我要奉獻</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Map -->
+<section class="map-section">
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3614.7592312625633!2d121.53748231549505!3d25.02612914443751!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3442a9894f3e0b9f%3A0x8a8d3c3f2e5e5c5a!2zMTA25Y-w5YyX5biC5aSn5a6J5Y2A5ZKM5b635p2R6Lev5LqM5q61MjToj7U!5e0!3m2!1szh-TW!2stw!4v1" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="台北靈糧堂位置地圖"></iframe>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="white">
+  <div class="inner">
+    <div class="section-title" data-aos="fade-up">
+      <div class="label">Contact Us</div>
+      <h2>聯絡我們</h2>
+      <p>無論您有任何疑問、代禱事項，或想了解更多，都歡迎與我們聯繫。</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <h4>教會地址</h4>
+        <p>106台北市大安區<br>和平東路二段24號</p>
+      </div>
+      <div class="contact-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+        <h4>服務專線</h4>
+        <p>02-2362-3022</p>
+      </div>
+      <div class="contact-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="contact-icon"><i class="fas fa-fax"></i></div>
+        <h4>傳真號碼</h4>
+        <p>02-2366-0180</p>
+      </div>
+      <div class="contact-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+        <h4>電子信箱</h4>
+        <p>itadm@bolcc.taipei</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="inner">
+    <div class="footer-brand">
+      <div class="logo-icon">靈</div>
+      <h4>台北靈糧堂</h4>
+      <p>Bread of Life Christian Church in Taipei</p>
+      <p style="margin-top:12px;font-size:13px;opacity:.6">本網站由財團法人台北市中國基督教靈糧世界佈道會台北靈糧堂維護管理</p>
+    </div>
+    <div>
+      <h4>快速連結</h4>
+      <a href="#vision">我們的異象</a><br>
+      <a href="#about">關於我們</a><br>
+      <a href="#service">聚會資訊</a><br>
+      <a href="#team">核心團隊</a><br>
+      <a href="#donation">奉獻支持</a>
+    </div>
+    <div>
+      <h4>聚會時間</h4>
+      <p>宣教主日 8:00 / 11:00</p>
+      <p>山莊主日 9:30</p>
+      <p>禱告會 每月第一週二 19:00</p>
+      <p>學生崇拜 週六14:00 / 週日10:00</p>
+    </div>
+    <div>
+      <h4>聯繫我們</h4>
+      <p><i class="fas fa-map-marker-alt" style="width:18px"></i> 大安區和平東路二段24號</p>
+      <p><i class="fas fa-phone-alt" style="width:18px"></i> 02-2362-3022</p>
+      <p><i class="fas fa-envelope" style="width:18px"></i> itadm@bolcc.taipei</p>
+    </div>
+    <div class="footer-bottom">
+      Copyright &copy; 2026 <span>財團法人台北市中國基督教靈糧世界佈道會台北靈糧堂</span>. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop" aria-label="回到頂部"><i class="fas fa-arrow-up"></i></button>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({duration:800,once:true,offset:80});
+
+// Loading screen
+window.addEventListener('load',function(){
+  document.getElementById('loader').classList.add('hidden');
+});
+
+// Navbar scroll effect
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',function(){
+  navbar.classList.toggle('scrolled',window.scrollY>50);
+});
+
+// Back to top
+const backBtn=document.getElementById('backToTop');
+window.addEventListener('scroll',function(){
+  backBtn.classList.toggle('visible',window.scrollY>600);
+});
+backBtn.addEventListener('click',function(){
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+// Mobile menu
+const toggle=document.getElementById('menuToggle');
+const menu=document.getElementById('navMenu');
+toggle.addEventListener('click',function(){
+  menu.classList.toggle('open');
+  toggle.innerHTML=menu.classList.contains('open')?'<i class="fas fa-times"></i>':'<i class="fas fa-bars"></i>';
+});
+document.querySelectorAll('#navMenu a').forEach(function(link){
+  link.addEventListener('click',function(){
+    menu.classList.remove('open');
+    toggle.innerHTML='<i class="fas fa-bars"></i>';
+  });
+});
+
+// Active nav link on scroll
+const sections=document.querySelectorAll('section[id]');
+window.addEventListener('scroll',function(){
+  let current='';
+  sections.forEach(function(section){
+    const top=section.offsetTop-150;
+    if(window.scrollY>=top)current=section.getAttribute('id');
+  });
+  document.querySelectorAll('#navMenu a').forEach(function(a){
+    a.classList.toggle('active',a.getAttribute('href')==='#'+current);
+  });
+});
+
+// Counter animation
+function animateCounters(){
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    const target=parseInt(el.getAttribute('data-count'));
+    if(isNaN(target))return;
+    let current=0;
+    const increment=Math.ceil(target/60);
+    const timer=setInterval(function(){
+      current+=increment;
+      if(current>=target){current=target;clearInterval(timer)}
+      el.textContent=current.toLocaleString();
+    },25);
+  });
+}
+
+// Trigger counters when stats section is visible
+const statsSection=document.querySelector('.stats');
+let countersDone=false;
+window.addEventListener('scroll',function(){
+  if(countersDone)return;
+  const rect=statsSection.getBoundingClientRect();
+  if(rect.top<window.innerHeight&&rect.bottom>0){
+    countersDone=true;
+    animateCounters();
+  }
+});
+</script>
+</body>
+</html>
